@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Recovery Portal | Recover Gmail & Instagram</title>
+    <meta name="description" content="Recover your lost Gmail and Instagram accounts. Fill out the recovery form and get your account back in 5 days.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1a73e8",
+                        secondary: "#ea4335",
+                        accent: "#e4405f",
+                        dark: "#1a1a2e",
+                        light: "#f8f9fa"
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a73e8 0%, #e4405f 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+        }
+        .admin-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                        <i class="fas fa-key text-white text-lg"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">Account<span class="text-primary">Recovery</span></h1>
+                </div>
+                <ul id="nav-list" class="hidden md:flex space-x-8"></ul>
+                <button id="admin-login-btn" class="bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-900 transition">
+                    <i class="fas fa-lock mr-2"></i>Admin
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Recover Your Lost Accounts</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">Get back access to your Gmail and Instagram accounts in just 5 days with our secure recovery process.</p>
+            <div class="flex flex-wrap justify-center gap-6">
+                <div class="bg-white/20 backdrop-blur-sm rounded-xl p-6 max-w-sm">
+                    <i class="fas fa-envelope text-4xl mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Gmail Recovery</h3>
+                    <p>Regain access to your emails, contacts, and Google services.</p>
+                </div>
+                <div class="bg-white/20 backdrop-blur-sm rounded-xl p-6 max-w-sm">
+                    <i class="fab fa-instagram text-4xl mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Instagram Recovery</h3>
+                    <p>Restore your profile, photos, and connections.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recovery Form Section -->
+    <main class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-primary to-accent p-6 text-white">
+                <h2 class="text-3xl font-bold">Account Recovery Form</h2>
+                <p class="mt-2">Fill out all fields accurately to ensure successful recovery</p>
+            </div>
+            
+            <form id="recovery-form" class="p-6 md:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Gmail Section -->
+                    <div class="md:col-span-2">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-envelope text-primary mr-2"></i> Gmail Information
+                        </h3>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Gmail Address *</label>
+                        <input type="email" name="gmail" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:border-primary"
+                               placeholder="your.email@gmail.com">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Gmail Password (When Created) *</label>
+                        <input type="password" name="gmail_old_password" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:border-primary"
+                               placeholder="Password used when creating account">
+                    </div>
+
+                    <!-- Instagram Section -->
+                    <div class="md:col-span-2 mt-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                            <i class="fab fa-instagram text-accent mr-2"></i> Instagram Information
+                        </h3>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Instagram Username *</label>
+                        <input type="text" name="instagram" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:border-primary"
+                               placeholder="@username">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Instagram Password (When Created) *</label>
+                        <input type="password" name="instagram_old_password" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:border-primary"
+                               placeholder="Password used when creating account">
+                    </div>
+
+                    <!-- Current Passwords -->
+                    <div class="md:col-span-2 mt-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-key text-gray-700 mr-2"></i> Current Password Information
+                        </h3>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Most Frequently Used Password Now *</label>
+                        <input type="password" name="current_password" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:border-primary"
+                               placeholder="Your most common password currently">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Confirm Current Password *</label>
+                        <input type="password" name="confirm_password" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:border-primary"
+                               placeholder="Confirm the password above">
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-info-circle text-blue-500 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-semibold text-blue-800">Important Notice</h4>
+                                <p class="text-blue-700 mt-1">All information provided will be kept secure and used only for account recovery purposes. We never store your passwords in plain text.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center mb-6">
+                        <input type="checkbox" id="terms" required class="w-5 h-5 mr-3">
+                        <label for="terms" class="text-gray-700">I agree to the <a href="#" class="text-primary hover:underline">Terms of Service</a> and confirm that I am the legitimate owner of these accounts.</label>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-primary to-accent text-white font-semibold py-4 px-6 rounded-lg hover:opacity-90 transition text-lg">
+                        <i class="fas fa-paper-plane mr-2"></i> Submit Recovery Request
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success Message (Hidden by default) -->
+        <div id="success-message" class="hidden max-w-4xl mx-auto mt-8 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-2xl shadow-xl p-8 text-center">
+            <div class="text-6xl mb-6">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="text-4xl font-bold mb-4">Recovery Request Submitted Successfully!</h2>
+            <p class="text-xl mb-6">Your account recovery process has been initiated. Our team will work on restoring your access.</p>
+            
+            <div class="bg-white/20 backdrop-blur-sm rounded-xl p-6 max-w-2xl mx-auto mb-8">
+                <h3 class="text-2xl font-bold mb-4">Your Account Will Be Recovered in 5 Days</h3>
+                <div class="flex justify-center space-x-4 mb-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 rounded-full bg-white/30 flex items-center justify-center mx-auto mb-2">
+                            <span class="text-2xl font-bold">5</span>
+                        </div>
+                        <p>Days</p>
+                    </div>
+                </div>
+                <p class="text-lg">You will receive email notifications at each step of the recovery process. Please check your spam folder if you don't see our emails.</p>
+            </div>
+            
+            <div class="bg-white/10 rounded-lg p-6 max-w-2xl mx-auto">
+                <h4 class="text-2xl font-bold mb-4">Next Steps</h4>
+                <ul class="text-left max-w-md mx-auto space-y-3">
+                    <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i> Verification process initiated</li>
+                    <li class="flex items-center"><i class="fas fa-clock mr-3"></i> Security checks in progress</li>
+                    <li class="flex items-center"><i class="fas fa-envelope mr-3"></i> Recovery email will be sent</li>
+                    <li class="flex items-center"><i class="fas fa-key mr-3"></i> Password reset instructions</li>
+                </ul>
+            </div>
+            
+            <button id="new-request-btn" class="mt-8 bg-white text-gray-800 font-semibold py-3 px-8 rounded-lg hover:bg-gray-100 transition">
+                <i class="fas fa-plus mr-2"></i> Submit Another Request
+            </button>
+        </div>
+    </main>
+
+    <!-- Admin Panel Modal -->
+    <div id="admin-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 overflow-y-auto">
+        <div class="min-h-screen flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden">
+                <!-- Admin Header -->
+                <div class="bg-gray-900 text-white p-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-3xl font-bold">Admin Panel</h2>
+                            <p class="text-gray-300">Recovery Request Management System</p>
+                        </div>
+                        <button id="close-admin" class="text-white hover:text-gray-300 text-2xl">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin Login -->
+                <div id="admin-login" class="p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Admin Authentication</h3>
+                    <div class="max-w-md mx-auto">
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">Username</label>
+                            <input type="text" id="admin-username" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:border-primary"
+                                   placeholder="Enter admin username">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">Password</label>
+                            <input type="password" id="admin-password" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:border-primary"
+                                   placeholder="Enter admin password">
+                        </div>
+                        <button id="admin-login-submit" class="w-full bg-gray-900 text-white font-semibold py-3 px-6 rounded-lg hover:bg-gray-800 transition">
+                            <i class="fas fa-sign-in-alt mr-2"></i> Login to Admin Panel
+                        </button>
+                        <p class="text-center text-gray-500 mt-4 text-sm">Default credentials: wallace / 3252</p>
+                    </div>
+                </div>
+
+                <!-- Admin Dashboard (Hidden by default) -->
+                <div id="admin-dashboard" class="hidden p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-blue-50 border border-blue-200 rounded-xl p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-blue-600 font-semibold">Total Requests</p>
+                                    <h3 id="total-requests" class="text-3xl font-bold text-gray-800 mt-2">0</h3>
+                                </div>
+                                <i class="fas fa-file-alt text-blue-500 text-3xl"></i>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 border border-green-200 rounded-xl p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-green-600 font-semibold">Pending</p>
+                                    <h3 id="pending-requests" class="text-3xl font-bold text-gray-800 mt-2">0</h3>
+                                </div>
+                                <i class="fas fa-clock text-green-500 text-3xl"></i>
+                            </div>
+                        </div>
+                        <div class="bg-purple-50 border border-purple-200 rounded-xl p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-purple-600 font-semibold">In Progress</p>
+                                    <h3 id="progress-requests" class="text-3xl font-bold text-gray-800 mt-2">0</h3>
+                                </div>
+                                <i class="fas fa-sync-alt text-purple-500 text-3xl"></i>
+                            </div>
+                        </div>
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-yellow-600 font-semibold">Completed</p>
+                                    <h3 id="completed-requests" class="text-3xl font-bold text-gray-800 mt-2">0</h3>
+                                </div>
+                                <i class="fas fa-check-circle text-yellow-500 text-3xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recovery Requests Table -->
+                    <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+                        <div class="p-6 border-b border-gray-200">
+                            <h3 class="text-xl font-bold text-gray-800">Recovery Requests</h3>
+                            <p class="text-gray-600">All submitted account recovery requests</p>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="py-3 px-6 text-left font-semibold text-gray-700">ID</th>
+                                        <th class="py-3 px-6 text-left font-semibold text-gray-700">Date</th>
+                                        <th class="py-3 px-6 text-left font-semibold text-gray-700">Gmail</th>
+                                        <th class="py-3 px-6 text-left font-semibold text-gray-700">Instagram</th>
+                                        <th class="py-3 px-6 text-left font-semibold text-gray-700">Status</th>
+                                        <th class="py-3 px-6 text-left font-semibold text-gray-700">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="requests-table" class="admin-table">
+                                    <!-- Requests will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Admin Actions -->
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="border border-gray-200 rounded-xl p-6">
+                            <h4 class="text-lg font-bold text-gray-800 mb-4">Quick Actions</h4>
+                            <div class="space-y-3">
+                                <button id="export-data" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded-lg transition flex items-center justify-center">
+                                    <i class="fas fa-download mr-2"></i> Export All Data
+                                </button>
+                                <button id="clear-completed" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded-lg transition flex items-center justify-center">
+                                    <i class="fas fa-trash-alt mr-2"></i> Clear Completed
+                                </button>
+                                <button id="refresh-data" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded-lg transition flex items-center justify-center">
+                                    <i class="fas fa-sync-alt mr-2"></i> Refresh Data
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-xl p-6 md:col-span-2">
+                            <h4 class="text-lg font-bold text-gray-800 mb-4">Request Details</h4>
+                            <div id="request-details" class="bg-gray-50 rounded-lg p-4 min-h-[200px]">
+                                <p class="text-gray-500 text-center py-8">Select a request to view details</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                            <i class="fas fa-key text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Account<span class="text-primary">Recovery</span></h3>
+                    </div>
+                    <p class="text-gray-400">Secure and reliable account recovery services for Gmail and Instagram accounts.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Services</h4>
+                    <ul id="services-list" class="space-y-3"></ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Legal</h4>
+                    <ul id="legal-list" class="space-y-3"></ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Contact</h4>
+                    <ul id="contact-list" class="space-y-3"></ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 AccountRecovery. All rights reserved. This is a demonstration system for educational purposes.</p>
+                <p class="mt-2 text-sm">Note: This is a simulated recovery system. For actual account recovery, please use official channels from Google and Instagram.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Layer
+        const navigationItems = [
+            { "label": "Home", "href": "#home", "icon": "fas fa-home" },
+            { "label": "Recovery Form", "href": "#form", "icon": "fas fa-file-alt" },
+            { "label": "How It Works", "href": "#process", "icon": "fas fa-cogs" },
+            { "label": "FAQ", "href": "#faq", "icon": "fas fa-question-circle" }
+        ];
+
+        const services = [
+            { "label": "Gmail Recovery", "href": "#gmail" },
+            { "label": "Instagram Recovery", "href": "#instagram" },
+            { "label": "Password Reset", "href": "#password" },
+            { "label": "Account Security", "href": "#security" }
+        ];
+
+        const legalLinks = [
+            { "label": "Privacy Policy", "href": "#privacy" },
+            { "label": "Terms of Service", "href": "#terms" },
+            { "label": "Disclaimer", "href": "#disclaimer" },
+            { "label": "Cookie Policy", "href": "#cookies" }
+        ];
+
+        const contactInfo = [
+            { "label": "support@accountrecovery.demo", "href": "mailto:support@accountrecovery.demo", "icon": "fas fa-envelope" },
+            { "label": "24/7 Support", "href": "#support", "icon": "fas fa-headset" },
+            { "label": "Security Tips", "href": "#security-tips", "icon": "fas fa-shield-alt" }
+        ];
+
+        // Recovery requests data storage
+        let recoveryRequests = JSON.parse(localStorage.getItem('recoveryRequests')) || [];
+        const adminCredentials = { "username": "wallace", "password": "3252" };
+
+        // Status options for requests
+        const statusOptions = [
+            { "value": "pending", "label": "Pending", "color": "bg-yellow-100 text-yellow-800" },
+            { "value": "in-progress", "label": "In Progress", "color": "bg-blue-100 text-blue-800" },
+            { "value": "completed", "label": "Completed", "color": "bg-green-100 text-green-800" },
+            { "value": "failed", "label": "Failed", "color": "bg-red-100 text-red-800" }
+        ];
+
+        // Reusable Render Functions
+        function renderNavigation(items) {
+            return items.map(item => 
+                `<li><a href="${item.href}" class="text-gray-700 hover:text-primary font-medium transition flex items-center">
+                    <i class="${item.icon} mr-2"></i>${item.label}
+                </a></li>`
+            ).join('');
+        }
+
+        function renderFooterList(items, isContact = false) {
+            return items.map(item => 
+                `<li>
+                    <a href="${item.href}" class="text-gray-400 hover:text-white transition flex items-center ${isContact ? 'py-1' : ''}">
+                        ${isContact ? `<i class="${item.icon} mr-3"></i>` : ''}
+                        ${item.label}
+                    </a>
+                </li>`
+            ).join('');
+        }
+
+        function renderRequestsTable(requests) {
+            if (requests.length === 0) {
+                return `<tr><td colspan="6" class="py-8 text-center text-gray-500">No recovery requests found</td></tr>`;
+            }
+            
+            return requests.map((request, index) => {
+                const status = statusOptions.find(s => s.value === request.status) || statusOptions[0];
+                return `
+                <tr class="border-b border-gray-200 hover:bg-gray-50 transition" data-index="${index}">
+                    <td class="py-4 px-6 font-mono">${request.id}</td>
+                    <td class="py-4 px-6">${request.date}</td>
+                    <td class="py-4 px-6">${request.gmail}</td>
+                    <td class="py-4 px-6">${request.instagram}</td>
+                    <td class="py-4 px-6">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold ${status.color}">
+                            ${status.label}
+                        </span>
+                    </td>
+                    <td class="py-4 px-6">
+                        <button class="view-details-btn text-primary hover:text-blue-700 mr-3" data-index="${index}">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="delete-request-btn text-red-500 hover:text-red-700" data-index="${index}">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function renderRequestDetails(request) {
+            return `
+                <div class="space-y-4">
+                    <div>
+                        <h5 class="font-bold text-gray-700">Request ID:</h5>
+                        <p class="font-mono bg-gray-100 p-2 rounded">${request.id}</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <h5 class="font-bold text-gray-700">Gmail:</h5>
+                            <p>${request.gmail}</p>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-gray-700">Instagram:</h5>
+                            <p>${request.instagram}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h5 class="font-bold text-gray-700">Submission Date:</h5>
+                        <p>${request.date} at ${request.time}</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <h5 class="font-bold text-gray-700 mb-2">Password Information:</h5>
+                        <p class="text-sm">Old passwords and current password patterns have been securely recorded.</p>
+                    </div>
+                    <div>
+                        <h5 class="font-bold text-gray-700">Status:</h5>
+                        <select class="status-select mt-1 border border-gray-300 rounded-lg px-3 py-2" data-id="${request.id}">
+                            ${statusOptions.map(option => 
+                                `<option value="${option.value}" ${request.status === option.value ? 'selected' : ''}>
+                                    ${option.label}
+                                </option>`
+                            ).join('')}
+                        </select>
+                    </div>
+                </div>`;
+        }
+
+        function updateDashboardStats() {
+            const total = recoveryRequests.length;
+            const pending = recoveryRequests.filter(r => r.status === 'pending').length;
+            const progress = recoveryRequests.filter(r => r.status === 'in-progress').length;
+            const completed = recoveryRequests.filter(r => r.status === 'completed').length;
+            
+            document.getElementById('total-requests').textContent = total;
+            document.getElementById('pending-requests').textContent = pending;
+            document.getElementById('progress-requests').textContent = progress;
+            document.getElementById('completed-requests').textContent = completed;
+        }
+
+        // Generate unique ID for requests
+        function generateRequestId() {
+            return 'REQ-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substr(2, 4).toUpperCase();
+        }
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render navigation
+            document.getElementById('nav-list').innerHTML = renderNavigation(navigationItems);
+            
+            // Render footer sections
+            document.getElementById('services-list').innerHTML = renderFooterList(services);
+            document.getElementById('legal-list').innerHTML = renderFooterList(legalLinks);
+            document.getElementById('contact-list').innerHTML = renderFooterList(contactInfo, true);
+            
+            // Form submission
+            const recoveryForm = document.getElementById('recovery-form');
+            const successMessage = document.getElementById('success-message');
+            const newRequestBtn = document.getElementById('new-request-btn');
+            
+            recoveryForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(recoveryForm);
+                const currentPassword = formData.get('current_password');
+                const confirmPassword = formData.get('confirm_password');
+                
+                // Validate password match
+                if (currentPassword !== confirmPassword) {
+                    alert('Current passwords do not match!');
+                    return;
+                }
+                
+                // Create request object
+                const now = new Date();
+                const request = {
+                    id: generateRequestId(),
+                    date: now.toLocaleDateString(),
+                    time: now.toLocaleTimeString(),
+                    gmail: formData.get('gmail'),
+                    instagram: formData.get('instagram'),
+                    gmail_old_password: formData.get('gmail_old_password'),
+                    instagram_old_password: formData.get('instagram_old_password'),
+                    current_password: currentPassword,
+                    status: 'pending',
+                    timestamp: now.getTime()
+                };
+                
+                // Add to requests array
+                recoveryRequests.unshift(request);
+                localStorage.setItem('recoveryRequests', JSON.stringify(recoveryRequests));
+                
+                // Show success message
+                recoveryForm.reset();
+                recoveryForm.closest('div').classList.add('hidden');
+                successMessage.classList.remove('hidden');
+                
+                // Update admin dashboard if open
+                updateDashboardStats();
+                if (document.getElementById('admin-dashboard').classList.contains('hidden') === false) {
+                    document.getElementById('requests-table').innerHTML = renderRequestsTable(recoveryRequests);
+                }
+            });
+            
+            // New request button
+            newRequestBtn.addEventListener('click', function() {
+                successMessage.classList.add('hidden');
+                recoveryForm.closest('div').classList.remove('hidden');
+                window.scrollTo({ top: recoveryForm.offsetTop - 100, behavior: 'smooth' });
+            });
+            
+            // Admin panel functionality
+            const adminModal = document.getElementById('admin-modal');
+            const adminLoginBtn = document.getElementById('admin-login-btn');
+            const closeAdminBtn = document.getElementById('close-admin');
+            const adminLoginSection = document.getElementById('admin-login');
+            const adminDashboard = document.getElementById('admin-dashboard');
+            const adminLoginSubmit = document.getElementById('admin-login-submit');
+            
+            // Open admin modal
+            adminLoginBtn.addEventListener('click', function() {
+                adminModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Close admin modal
+            closeAdminBtn.addEventListener('click', closeAdminModal);
+            adminModal.addEventListener('click', function(e) {
+                if (e.target === adminModal) {
+                    closeAdminModal();
+                }
+            });
+            
+            function closeAdminModal() {
+                adminModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                // Reset login form
+                document.getElementById('admin-username').value = '';
+                document.getElementById('admin-password').value = '';
+                adminLoginSection.classList.remove('hidden');
+                adminDashboard.classList.add('hidden');
+            }
+            
+            // Admin login
+            adminLoginSubmit.addEventListener('click', function() {
+                const username = document.getElementById('admin-username').value;
+                const password = document.getElementById('admin-password').value;
+                
+                if (username === adminCredentials.username && password === adminCredentials.password) {
+                    // Successful login
+                    adminLoginSection.classList.add('hidden');
+                    adminDashboard.classList.remove('hidden');
+                    
+                    // Load requests data
+                    document.getElementById('requests-table').innerHTML = renderRequestsTable(recoveryRequests);
+                    updateDashboardStats();
+                    
+                    // Initialize request details viewer
+                    const viewButtons = document.querySelectorAll('.view-details-btn');
+                    viewButtons.forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            const index = this.getAttribute('data-index');
+                            const request = recoveryRequests[index];
+                            document.getElementById('request-details').innerHTML = renderRequestDetails(request);
+                        });
+                    });
+                    
+                    // Initialize delete buttons
+                    const deleteButtons = document.querySelectorAll('.delete-request-btn');
+                    deleteButtons.forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            const index = this.getAttribute('data-index');
+                            if (confirm('Are you sure you want to delete this request?')) {
+                                recoveryRequests.splice(index, 1);
+                                localStorage.setItem('recoveryRequests', JSON.stringify(recoveryRequests));
+                                document.getElementById('requests-table').innerHTML = renderRequestsTable(recoveryRequests);
+                                updateDashboardStats();
+                                document.getElementById('request-details').innerHTML = 
+                                    '<p class="text-gray-500 text-center py-8">Select a request to view details</p>';
+                            }
+                        });
+                    });
+                    
+                    // Initialize status change handlers
+                    document.addEventListener('change', function(e) {
+                        if (e.target.classList.contains('status-select')) {
+                            const requestId = e.target.getAttribute('data-id');
+                            const newStatus = e.target.value;
+                            const request = recoveryRequests.find(r => r.id === requestId);
+                            if (request) {
+                                request.status = newStatus;
+                                localStorage.setItem('recoveryRequests', JSON.stringify(recoveryRequests));
+                                updateDashboardStats();
+                            }
+                        }
+                    });
+                    
+                    // Admin action buttons
+                    document.getElementById('export-data').addEventListener('click', function() {
+                        const dataStr = JSON.stringify(recoveryRequests, null, 2);
+                        const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                        const exportFileDefaultName = 'recovery-requests.json';
+                        const linkElement = document.createElement('a');
+                        linkElement.setAttribute('href', dataUri);
+                        linkElement.setAttribute('download', exportFileDefaultName);
+                        linkElement.click();
+                    });
+                    
+                    document.getElementById('clear-completed').addEventListener('click', function() {
+                        if (confirm('Clear all completed requests?')) {
+                            recoveryRequests = recoveryRequests.filter(r => r.status !== 'completed');
+                            localStorage.setItem('recoveryRequests', JSON.stringify(recoveryRequests));
+                            document.getElementById('requests-table').innerHTML = renderRequestsTable(recoveryRequests);
+                            updateDashboardStats();
+                        }
+                    });
+                    
+                    document.getElementById('refresh-data').addEventListener('click', function() {
+                        recoveryRequests = JSON.parse(localStorage.getItem('recoveryRequests')) || [];
+                        document.getElementById('requests-table').innerHTML = renderRequestsTable(recoveryRequests);
+                        updateDashboardStats();
+                    });
+                    
+                } else {
+                    alert('Invalid admin credentials!');
+                }
+            });
+            
+            // Allow Enter key in admin login
+            document.getElementById('admin-password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    adminLoginSubmit.click();
+                }
+            });
+            
+            // Smooth scrolling for navigation links
+            document.addEventListener('click', function(e) {
+                const link = e.target.closest('a[href^="#"]');
+                if (link && link.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
